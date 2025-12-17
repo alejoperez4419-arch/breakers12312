@@ -1,0 +1,205 @@
+/* === GENERAL === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Russo One', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: url('fondo.jpg') no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Oscurecer fondo */
+.background-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: -1;
+}
+
+/* === CONTENEDOR GENERAL === */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+}
+
+/* === SECCIONES === */
+.section {
+  display: none;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+.section.active {
+  display: flex;
+}
+
+.content-box {
+  background: rgba(40, 0, 0, 0.85);
+  border: 3px solid #ff3b3b;
+  box-shadow: 0 0 25px #ff3b3baa;
+  border-radius: 20px;
+  padding: 40px;
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+  color: white;
+  backdrop-filter: blur(6px);
+}
+
+.content-box img {
+  width: 100%;
+  margin-bottom: 7%;
+}
+
+/* Sección grande */
+.content-box.big {
+  max-width: 800px;
+  background: rgba(25, 10, 0, 0.9);
+  border-color: #ffb703;
+  box-shadow: 0 0 30px #ffb70399;
+}
+
+/* === TITULOS === */
+h2 {
+  font-size: 2rem;
+  color: #fff;
+  margin-bottom: 20px;
+  text-shadow: 0 0 12px #ffb703;
+}
+
+.highlight {
+  color: #ffb703;
+}
+
+/* === INPUT Y BOTÓN === */
+input {
+  width: 80%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid #ffb703;
+  margin: 15px 0;
+  font-size: 1rem;
+  text-align: center;
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+input::placeholder {
+  color: #ffd166;
+}
+
+button {
+  background: linear-gradient(90deg, #a00000, #ff3b3b);
+  color: white;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #ff3b3b;
+}
+
+/* === CARTAS === */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 15px;
+  justify-items: center;
+  margin-bottom: 25px;
+}
+
+.card {
+  border: 3px solid #ffb703;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.3s;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #ffb703aa;
+}
+
+.card.selected {
+  border-color: #ffffff;
+  box-shadow: 0 0 25px #ffffff;
+}
+
+/* === SPINNER === */
+.spinner {
+  margin: 20px auto;
+  border: 6px solid rgba(255, 255, 255, 0.2);
+  border-top: 6px solid #ff3b3b;
+  border-radius: 50%;
+  width: 64px;
+  height: 64px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .content-box {
+    padding: 25px;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  input {
+    width: 100%;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    margin-top: 15%;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-box {
+    padding: 20px;
+    border-width: 2px;
+  }
+
+  button {
+    font-size: 1rem;
+    padding: 10px 20px;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+}
